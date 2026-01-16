@@ -77,10 +77,8 @@ sdk/android_keystore
 #espresso
 espresso
 
-# Large model files - download separately
-*.onnx
-*.pt
-*.torchscript
+# Large model files managed by Git LFS
+# *.onnx - tracked by LFS
+# *.pt - tracked by LFS
+# *.torchscript - tracked by LFS
 *.tflite
-*.model
-mobilenetv2-7.onnx
