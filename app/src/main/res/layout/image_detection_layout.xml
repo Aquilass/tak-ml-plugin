@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF111111"
+    android:overScrollMode="always">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Control Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF252525"
+            android:padding="8dp">
+
+            <!-- Row 1: Model Selection -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <Spinner
+                    android:id="@+id/modelSpinner"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="#FF444444"
+                    android:popupBackground="#FF333333"
+                    android:spinnerMode="dropdown"/>
+
+                <CheckBox
+                    android:id="@+id/fastModeCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fast"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:buttonTint="#FF9800"
+                    android:layout_marginStart="8dp"/>
+
+                <CheckBox
+                    android:id="@+id/cotMarkerCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CoT"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:buttonTint="#4CAF50"
+                    android:layout_marginStart="8dp"/>
+
+                <Button
+                    android:id="@+id/takmlSettingsBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="TAK-ML"
+                    android:textSize="11sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#FF9800"
+                    android:layout_marginStart="8dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"/>
+
+            </LinearLayout>
+
+            <!-- Row 2: Confidence Slider -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Confidence:"
+                    android:textSize="12sp"
+                    android:textColor="#AAAAAA"/>
+
+                <SeekBar
+                    android:id="@+id/confidenceSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:min="10"
+                    android:max="90"
+                    android:progress="25"
+                    android:progressTint="#4CAF50"
+                    android:thumbTint="#4CAF50"/>
+
+                <TextView
+                    android:id="@+id/confidenceValueText"
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:text="25%"
+                    android:textSize="16sp"
+                    android:textColor="#4CAF50"
+                    android:textStyle="bold"
+                    android:gravity="end"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Camera Preview Area - Fixed 4:3 aspect ratio -->
+        <FrameLayout
+            android:id="@+id/cameraContainer"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="#FF000000">
+
+            <TextureView
+                android:id="@+id/cameraPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <com.atakmap.android.image_detection_plugin.BoundingBoxOverlay
+                android:id="@+id/boundingBoxOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone"/>
+
+            <!-- Status Overlay -->
+            <TextView
+                android:id="@+id/overlayText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="8dp"
+                android:background="#AA000000"
+                android:padding="8dp"
+                android:textColor="#00FF00"
+                android:textSize="12sp"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <!-- Camera Control Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:background="#FF1E1E1E">
+
+            <Button
+                android:id="@+id/startCameraBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="▶ START"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#FF4CAF50"/>
+
+            <Button
+                android:id="@+id/stopCameraBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="■ STOP"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#FFF44336"/>
+
+            <Button
+                android:id="@+id/selectImageBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="FILE"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#FF2196F3"/>
+
+            <Button
+                android:id="@+id/clearAllMarkersBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="CLR"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#FF9E9E9E"/>
+
+        </LinearLayout>
+
+        <!-- Detection List Panel (CoT Mode) -->
+        <LinearLayout
+            android:id="@+id/detectionListPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FF1A1A1A"
+            android:visibility="gone">
+
+            <!-- Detection List Header -->
+            <LinearLayout
+                android:id="@+id/detectionListHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:background="#FF333333"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/detectionListTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="▼ Detections (0)"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+
+                <Button
+                    android:id="@+id/selectAllBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Select All"
+                    android:textSize="11sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#FF607D8B"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:minWidth="0dp"/>
+
+                <Button
+                    android:id="@+id/clearSelectionBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Clear"
+                    android:textSize="11sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#FF757575"
+                    android:layout_marginStart="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:minWidth="0dp"/>
+
+            </LinearLayout>
+
+            <!-- Detection List -->
+            <ListView
+                android:id="@+id/detectionListView"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:background="#FF1A1A1A"
+                android:divider="#FF333333"
+                android:dividerHeight="1dp"
+                android:choiceMode="multipleChoice"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"/>
+
+            <!-- Action Buttons Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:background="#FF252525">
+
+                <Button
+                    android:id="@+id/confirmMarkersBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Add to Map"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:backgroundTint="#FF4CAF50"/>
+
+                <Button
+                    android:id="@+id/clearMarkersBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:text="Delete All Markers"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:backgroundTint="#FFF44336"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Status/Result Text -->
+        <TextView
+            android:id="@+id/resultTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="60dp"
+            android:text="Ready - Tap START to begin detection\n\nSupported: pedestrian, people, car, van, truck, bus, bicycle, motor"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:background="#FF151515"
+            android:padding="12dp"
+            android:lineSpacingMultiplier="1.2"/>
+
+        <!-- Bottom spacer for scroll -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:background="#FF111111"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
